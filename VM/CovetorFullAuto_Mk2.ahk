@@ -54,20 +54,40 @@ loop
     Sleep 300
     Send, {LButton}
     Sleep 300
+
     MouseMove 775, 430 ; 'compress' button on docked compress window
     Sleep 300
     Send, {LButton}
     Sleep 300
+
+; target first two items in overlay
     MouseMove 950, 130 ; first entry in overlay
     Sleep 300
-    Send, {F1}
-    Sleep, 150
+    Send, {Ctrl Down}
     Send, {LButton}
-    MouseMove 950, 142 ; second entry in overlay
+    Send, {Ctrl Up}
+
+    MouseMove 950, 150 ; second entry in overlay  ; 20 is the estimated line size?
+    Sleep 300
+    Send, {Ctrl Down}
+    Send, {LButton}
+    Send, {Ctrl Up}
+
+; wait for target lock
+    Sleep 2500
+
+; fire one laser at each target
+    MouseMove 950, 130 ; first entry in overlay
+    Sleep 300
+    Send, {LButton}
+    Sleep 300
+    Send, {F1}
+    MouseMove 950, 150 ; second entry in overlay  ; 20 is the estimated line size?
+    Sleep 500
+    Send, {LButton}    
     Sleep 300
     Send, {F2}
-    Sleep, 150
-    Send, {LButton}
+
     ;Random rand, 190000, 200000 ; no boost
     ;Random rand, 120000, 135000 ; boost
     ;Random rand, 90000, 95000
