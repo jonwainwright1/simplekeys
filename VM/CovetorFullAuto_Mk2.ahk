@@ -53,7 +53,7 @@ loop
     MouseMove 125, 60 ; guesstimate of  docked 'compress' tab
     Sleep 300
     Send, {LButton}
-    Sleep 300
+    Sleep 600
 
     MouseMove 775, 430 ; 'compress' button on docked compress window
     Sleep 300
