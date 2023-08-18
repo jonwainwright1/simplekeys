@@ -37,7 +37,7 @@ loop
 	
 	for index, element in Characters
 	{
-		MsgBox Looking for %index%, window title %element%
+		;MsgBox Looking for %index%, window title %element%
 		if WinExist(element)
 		{
 			WinActivate
