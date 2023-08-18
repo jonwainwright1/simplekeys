@@ -1,0 +1,69 @@
+﻿#NoEnv
+
+SendMode Input
+SetWorkingDir %A_ScriptDir%
+
+SetKeyDelay, 0, 50
+
+
+;Characters := ["EVE - Exec Sca","EVE - Exec Yaw","EVE - Exec Cre","EVE - Exec Tal"]
+
+FileRead, CharacterFile, Characters.txt
+Characters := StrSplit(CharacterFile, ",")
+
+F7::
+loop
+{
+	TotalCycleTime = 20000
+	CycleTimeVariance = 1.1
+	FastSleep = 300
+	LongSleep = 700
+	ShortWait = 3000
+	LongWait = 6000
+
+	SleepAndUpdateTotalCycleTime(SleepTime, ByRef TotalCycleTime)
+	{
+		Sleep, SleepTime
+		TotalCycleTime := TotalCycleTime - SleepTime
+	}
+	
+	
+	for index, element in Characters
+	{
+		;MsgBox Looking for %index%, window title %element%
+		if WinExist(element)
+		{
+			WinActivate
+		}
+		else
+		{
+			MsgBox Window %element% not found.
+			continue
+		}
+
+
+		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+		
+		MouseMove, 25, 60 ; Next destination warp Location (find this?)
+		
+		
+		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+		
+		Send, {LButton}
+		
+		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+		
+		Send, {LButton}
+		
+		SleepAndUpdateTotalCycleTime(ShortWait, TotalCycleTime)
+		
+
+	}
+	;MsgBox Time until next cycle is %TotalCycleTime%
+	TotalCycleTimeMax := TotalCycleTime * CycleTimeVariance
+    Random rand, TotalCycleTime, TotalCycleTimeMax
+    Sleep rand
+}
+return
+
+F8::Pause,Toggle

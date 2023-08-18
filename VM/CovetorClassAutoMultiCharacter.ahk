@@ -6,7 +6,10 @@ SetWorkingDir %A_ScriptDir%
 SetKeyDelay, 0, 50
 
 
-Characters := ["EVE - Exec Sca","EVE - Exec Yaw","EVE - Exec Cre","EVE - Exec Tal"]
+;Characters := ["EVE - Exec Sca","EVE - Exec Yaw","EVE - Exec Cre","EVE - Exec Tal"]
+
+FileRead, CharacterFile, Characters.txt
+Characters := StrSplit(CharacterFile, ",")
 
 F9::
 loop
