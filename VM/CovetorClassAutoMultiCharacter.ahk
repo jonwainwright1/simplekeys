@@ -6,7 +6,7 @@ SetWorkingDir %A_ScriptDir%
 SetKeyDelay, 0, 50
 
 
-Characters := ["EVE - Mira Ami","EVE - Luna Templari","EVE - Mira Amila"]
+Characters := ["EVE - Exec Sca","EVE - Exec Yaw","EVE - Exec Cre","EVE - Exec Tal"]
 
 F9::
 loop
@@ -37,14 +37,19 @@ loop
 	
 	for index, element in Characters
 	{
-		;MsgBox Looking for %index%, window title %element%
+		MsgBox Looking for %index%, window title %element%
 		if WinExist(element)
+		{
 			WinActivate
+		}
 		else
+		{
 			MsgBox Window %element% not found.
 			continue
+		}
+
+
 		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
-		
 		
 		MouseMove, 25, 60 ; Active Ship Location
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
