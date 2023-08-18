@@ -18,8 +18,8 @@ loop
 	; a hulk with exhumer 4 shows
 	; 57600 ms
 	
-	; one full iteration of a character loop will take around 10 seconds. Which caps this method of maintaining
-	; multiple mining covetors/hulks at 4-5 per computer before it begins to impede upon the mining cycles
+	; one full iteration of a character loop will take around 15 seconds. Which caps this method of maintaining
+	; multiple mining covetors/hulks at 4 per computer before it begins to impede upon the mining cycles
 	
 	TotalCycleTime = 65000 ; safety covetor cycle time
 	CycleTimeVariance = 1.1
