@@ -21,10 +21,10 @@ loop
 	; one full iteration of a character loop will take around 10 seconds. Which caps this method of maintaining
 	; multiple mining covetors/hulks at 4-5 per computer before it begins to impede upon the mining cycles
 	
-	TotalCycleTime = 60000 ; safety covetor cycle time
+	TotalCycleTime = 65000 ; safety covetor cycle time
 	CycleTimeVariance = 1.1
 	FastSleep = 300
-	LongSleep = 600
+	LongSleep = 700
 	ShortWait = 3000
 	LongWait = 6000
 	
