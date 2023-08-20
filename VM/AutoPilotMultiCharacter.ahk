@@ -44,7 +44,7 @@ loop
 
 		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
 		
-		MouseMove, 25, 60 ; Next destination warp Location (find this?)
+		MouseMove, 625, 720 ; Next destination warp Location (find this?)
 		
 		
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
