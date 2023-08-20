@@ -5,9 +5,6 @@ SetWorkingDir %A_ScriptDir%
 
 SetKeyDelay, 0, 50
 
-
-;Characters := ["EVE - Exec Sca","EVE - Exec Yaw","EVE - Exec Cre","EVE - Exec Tal"]
-
 FileRead, CharacterFile, Characters.txt
 Characters := StrSplit(CharacterFile, ",")
 
@@ -24,7 +21,7 @@ loop
 	; one full iteration of a character loop will take around 15 seconds. Which caps this method of maintaining
 	; multiple mining covetors/hulks at 4 per computer before it begins to impede upon the mining cycles
 	
-	TotalCycleTime = 65000 ; safety covetor cycle time
+	TotalCycleTime = 69000 ; safety covetor cycle time - mining laser cycle time + 10 seconds
 	CycleTimeVariance = 1.1
 	FastSleep = 300
 	LongSleep = 700
