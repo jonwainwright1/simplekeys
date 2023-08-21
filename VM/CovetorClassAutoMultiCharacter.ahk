@@ -8,6 +8,66 @@ SetKeyDelay, 0, 50
 FileRead, CharacterFile, Characters.txt
 Characters := StrSplit(CharacterFile, ",")
 
+F5::
+{
+	for index, element in Characters
+	{
+		;MsgBox Looking for %index%, window title %element%
+		if WinExist(element)
+		{
+			WinActivate
+		}
+		else
+		{
+			MsgBox Window %element% not found.
+			continue
+		}
+		Sleep, 300
+		MouseMove, 625, 520 ; Next destination warp Location (find this?)
+		Sleep, 300
+		Send, {LButton}
+		Sleep, 300
+		Send, {Shift Down}
+		Sleep, 300
+		Send, {F}
+		Sleep, 300
+		Send, {Shift Up}
+		Sleep, 300
+	}
+
+	return
+}
+
+F6::
+{
+	for index, element in Characters
+	{
+		;MsgBox Looking for %index%, window title %element%
+		if WinExist(element)
+		{
+			WinActivate
+		}
+		else
+		{
+			MsgBox Window %element% not found.
+			continue
+		}
+		Sleep, 300
+		MouseMove, 625, 520 ; Next destination warp Location (find this?)
+		Sleep, 300
+		Send, {LButton}
+		Sleep, 300
+		Send, {Shift Down}
+		Sleep, 300
+		Send, {R}
+		Sleep, 300
+		Send, {Shift Up}
+		Sleep, 300
+	}
+
+	return
+}
+
 F9::
 loop
 {
