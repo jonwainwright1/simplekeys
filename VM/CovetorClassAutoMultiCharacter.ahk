@@ -23,10 +23,14 @@ F5::
 			continue
 		}
 		Sleep, 300
-		MouseMove, 625, 520 ; Next destination warp Location (find this?)
+		MouseMove, 625, 525 ;empty area
 		Sleep, 300
-		Send, {LButton}
+		Send, {RButton} ; cancel pending mining action
+		Sleep, 500
+		MouseMove, 625, 510 ;empty area
 		Sleep, 300
+		Send, {LButton} ;get out of meddlesome context menus
+		Sleep, 500
 		Send, {Shift Down}
 		Sleep, 300
 		Send, {F}
@@ -53,7 +57,7 @@ F6::
 			continue
 		}
 		Sleep, 300
-		MouseMove, 625, 520 ; Next destination warp Location (find this?)
+		MouseMove, 625, 520 ;empty area
 		Sleep, 300
 		Send, {LButton}
 		Sleep, 300
