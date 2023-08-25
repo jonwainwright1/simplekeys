@@ -89,7 +89,7 @@ loop
 	CycleTimeVariance = 1.1
 	FastSleep = 300
 	LongSleep = 700
-	ShortWait = 3000
+	ShortWait = 2250
 	LongWait = 6000
 	
 	SleepAndUpdateTotalCycleTime(SleepTime, ByRef TotalCycleTime)
@@ -186,9 +186,9 @@ loop
 		MouseMove 950, 150 ; second entry in overlay  ; 20 is the estimated line size?
 		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
 		Send, {LButton}    
-		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
 		Send, {F2}
-		SleepAndUpdateTotalCycleTime(ShortWait, TotalCycleTime)
+		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
 
 	}
 	;MsgBox Time until next cycle is %TotalCycleTime%
