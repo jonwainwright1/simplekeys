@@ -177,8 +177,6 @@ loop
 		Send, {LButton}
 		Send, {Ctrl Up}
 
-
-		MouseMove 950, 
 		MouseMove 950, overlayEntryTwo ; second entry in overlay
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 		Send, {Ctrl Down}
