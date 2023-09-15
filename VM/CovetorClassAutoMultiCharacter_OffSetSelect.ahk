@@ -97,7 +97,7 @@ loop
 	LongSleep = 700
 	ShortWait = 2250
 	LongWait = 6000
-	EstimatedLineSize = 23
+	EstimatedLineSize = 25
 	
 	SleepAndUpdateTotalCycleTime(SleepTime, ByRef TotalCycleTime)
 	{
