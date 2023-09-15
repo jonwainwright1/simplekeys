@@ -97,7 +97,7 @@ loop
 	LongSleep = 700
 	ShortWait = 2250
 	LongWait = 6000
-	EstimatedLineSize = 20
+	EstimatedLineSize = 23
 	
 	SleepAndUpdateTotalCycleTime(SleepTime, ByRef TotalCycleTime)
 	{
@@ -167,8 +167,8 @@ loop
 		Send, {LButton}
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 
-		overlayEntryOne := (index * EstimatedLineSize) + 130
-		overlayEntryTwo := (index * EstimatedLineSize) + (130 + EstimatedLineSize)
+		overlayEntryOne := (((index*2)-2) * EstimatedLineSize) + 130
+		overlayEntryTwo := (overlayEntryOne + EstimatedLineSize)
 		
 		; target first two items in overlay
 		MouseMove 950, overlayEntryOne ; first entry in overlay
@@ -187,13 +187,13 @@ loop
 		SleepAndUpdateTotalCycleTime(ShortWait, TotalCycleTime)
 
 		; fire one laser at each target
-		MouseMove 950, 130 ; first entry in overlay
+		MouseMove 950, overlayEntryOne ; first entry in overlay
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 		Send, {LButton}
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 		Send, {F1}
 		
-		MouseMove 950, 150 ; second entry in overlay  ; 20 is the estimated line size?
+		MouseMove 950, overlayEntryTwo ; second entry in overlay  ; 20 is the estimated line size?
 		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
 		Send, {LButton}    
 		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
