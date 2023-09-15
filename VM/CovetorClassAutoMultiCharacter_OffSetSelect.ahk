@@ -170,6 +170,8 @@ loop
 		targetLine1 := 0
 		targetLine2 := 1
 
+		targetLineOffset := 0
+
 		if (index = 1)
 		{
 			targetLine1 := 0
@@ -195,6 +197,9 @@ loop
 			targetLine1 := 4
 			targetLine2 := 5
 		}
+
+		targetLine1 := targetLine1 + targetLineOffset
+		targetLine2 := targetLine2 + targetLineOffset
 
 		overlayEntryOne := (targetLine1 * EstimatedLineSize) + 130
 		overlayEntryTwo := (targetLine2 * EstimatedLineSize) + 130
