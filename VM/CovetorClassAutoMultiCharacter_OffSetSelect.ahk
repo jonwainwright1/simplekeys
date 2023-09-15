@@ -167,8 +167,8 @@ loop
 		Send, {LButton}
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 
-		overlayEntryOne = (index * EstimatedLineSize) + 130
-		overlayEntryTwo = (index * EstimatedLineSize) + (130 + EstimatedLineSize)
+		overlayEntryOne := (index * EstimatedLineSize) + 130
+		overlayEntryTwo := (index * EstimatedLineSize) + (130 + EstimatedLineSize)
 		
 		; target first two items in overlay
 		MouseMove 950, overlayEntryOne ; first entry in overlay
