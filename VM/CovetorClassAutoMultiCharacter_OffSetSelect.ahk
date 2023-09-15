@@ -167,8 +167,37 @@ loop
 		Send, {LButton}
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 
-		overlayEntryOne := (((index*2)-2) * EstimatedLineSize) + 130
-		overlayEntryTwo := (overlayEntryOne + EstimatedLineSize)
+		targetLine1 := 0
+		targetLine2 := 1
+
+		if (index = 1)
+		{
+			targetLine1 := 0
+			targetLine2 := 9
+		}
+		if (index = 2)
+		{
+			targetLine1 := 1
+			targetLine2 := 8
+		}
+		if (index = 3)
+		{
+			targetLine1 := 2
+			targetLine2 := 7
+		}
+		if (index = 4)
+		{
+			targetLine1 := 3
+			targetLine2 := 6
+		}
+		if (index = 5)
+		{
+			targetLine1 := 4
+			targetLine2 := 5
+		}
+
+		overlayEntryOne := (targetLine1 * EstimatedLineSize) + 130
+		overlayEntryTwo := (targetLine2 * EstimatedLineSize) + 130
 		
 		; target first two items in overlay
 		MouseMove 950, overlayEntryOne ; first entry in overlay
