@@ -90,7 +90,8 @@ loop
 	; one full iteration of a character loop will take around 12 seconds. Which caps this method of maintaining
 	; multiple mining covetors/hulks at 4 per computer before it begins to impede upon the mining cycles
 	
-	TotalCycleTime = 69000 ; safety covetor cycle time - mining laser cycle time + 12 seconds
+	; TotalCycleTime = 69000 ; safety covetor cycle time - mining laser cycle time + 10 seconds
+	TotalCycleTime = 65000 ; tightening up the cycle time for (ideally) yield increases
 	CycleTimeVariance = 1.1
 	FastSleep = 300
 	LongSleep = 700
