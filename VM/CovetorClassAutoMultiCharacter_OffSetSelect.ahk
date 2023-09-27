@@ -91,7 +91,8 @@ loop
 	; multiple mining covetors/hulks at 4 per computer before it begins to impede upon the mining cycles
 	
 	; TotalCycleTime = 69000 ; safety covetor cycle time - mining laser cycle time + 10 seconds
-	TotalCycleTime = 65000 ; tightening up the cycle time for (ideally) yield increases
+	; TotalCycleTime = 65000 ; tightening up the cycle time for (ideally) yield increases
+	TotalCycleTime = 74000 ; loosen cycle to allow for porpoise to drive
 	CycleTimeVariance = 1.1
 	FastSleep = 300
 	LongSleep = 700
@@ -126,7 +127,10 @@ loop
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 		Send, {LButton}
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-		
+		Send, {Enter} ; fix for if something happens to bring up a remote buy order on a client
+		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+		Send, {LButton} ; ensure we click active ship so we aren't in a loop
+		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 		
 		MouseMove, 230, 125 ; First icon in mining hold
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
@@ -197,6 +201,11 @@ loop
 			targetLine1 := 4
 			targetLine2 := 5
 		}
+		if (index = 6)
+		{
+			targetLine1 := 10
+			targetLine2 := 11
+		}
 
 		targetLine1 := targetLine1 + targetLineOffset
 		targetLine2 := targetLine2 + targetLineOffset
@@ -217,8 +226,20 @@ loop
 		Send, {LButton}
 		Send, {Ctrl Up}
 
+		; attempting to close docked compress window each iteration to correct for nonsense		
+		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+		MouseMove 125, 60 ; guesstimate of  docked 'compress' tab
+		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+		Send, {RButton}
+		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+		MouseMove, 155, 73 ; guesstimate to close compress window
+		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+		Send, {LButton}
+		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+		
 		; wait for target lock
-		SleepAndUpdateTotalCycleTime(ShortWait, TotalCycleTime)
+		; SleepAndUpdateTotalCycleTime(ShortWait, TotalCycleTime)
+		; temporarily removing the wait here as the new UI manipulation to close the compress window is actually longer thant this wait		
 
 		; fire one laser at each target
 		MouseMove 950, overlayEntryOne ; first entry in overlay
