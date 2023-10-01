@@ -123,7 +123,7 @@ loop
 
 		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
 		
-		MouseMove, 25, 60 ; Active Ship Location
+		MouseMove, 55, 50 ; Active Ship Location
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 		Send, {LButton}
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
@@ -159,17 +159,18 @@ loop
 		Send, {LButton}
 		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
 		
-		
-		MouseMove 125, 60 ; guesstimate of  docked 'compress' tab
+		; removing this as compress is now free floating
+		;MouseMove 125, 60 ; guesstimate of  docked 'compress' tab
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-		Send, {LButton}
+		;Send, {LButton}
 		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
 
 
-		MouseMove 775, 430 ; 'compress' button on docked compress window
+		;MouseMove 775, 430 ; 'compress' button on docked compress window
+		MouseMove 800, 605 ; 'compress' button on free floating compress window
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 		Send, {LButton}
-		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
 
 		targetLine1 := 0
 		targetLine2 := 1
@@ -227,12 +228,24 @@ loop
 		Send, {Ctrl Up}
 
 		; attempting to close docked compress window each iteration to correct for nonsense		
+		; SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+		; MouseMove 125, 60 ; guesstimate of  docked 'compress' tab
+		; SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+		; Send, {RButton}
+		; SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+		; MouseMove, 155, 73 ; guesstimate to close compress window
+		; SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+		; Send, {LButton}
+		; SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+		
+		;; attempting to close free floating compress window		
 		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
-		MouseMove 125, 60 ; guesstimate of  docked 'compress' tab
+		MouseMove 842, 520 ; guesstimate of x on free floating compress window
+		; MouseMove 125, 60 ; guesstimate of  docked 'compress' tab
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-		Send, {RButton}
+		; Send, {RButton}
 		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
-		MouseMove, 155, 73 ; guesstimate to close compress window
+		; MouseMove, 155, 73 ; guesstimate to close compress window
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 		Send, {LButton}
 		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
@@ -253,6 +266,8 @@ loop
 		Send, {LButton}    
 		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
 		Send, {F2}
+		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+		
 		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
 
 	}
