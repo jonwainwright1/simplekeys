@@ -28,8 +28,11 @@ loop
     Send, {LButton}
     Sleep 500
     
-    ; wait 2 mins
-    Sleep 150000
+    Sleep 500
+    Send, {F3}
+
+    ; wait 1.5 mins
+    Sleep 90000
 
     ; trigger core and compression
     Send, {F1}
@@ -41,7 +44,11 @@ loop
     ; wait 22 minutes
     ;Sleep 1080000    
     ;Sleep 60000
-    Sleep 1440000
+    ; 10 pilots
+    ;Sleep 1440000
+    ; 5 Pilots
+    Sleep 2440000
+
 
     ; disable core
     Send, {F1}
