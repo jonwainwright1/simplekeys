@@ -10,72 +10,72 @@ Characters := StrSplit(CharacterFile, ",")
 
 
 ; F5 resets the weapon activations and launches drones for all clients.
-F5::
-{
-	for index, element in Characters
-	{
-		;MsgBox Looking for %index%, window title %element%
-		if WinExist(element)
-		{
-			WinActivate
-		}
-		else
-		{
-			MsgBox Window %element% not found.
-			continue
-		}
-		Sleep, 300
-		MouseMove, 625, 525 ;empty area
-		Sleep, 300
-		Send, {RButton} ; cancel pending mining action
-		Sleep, 500
-		MouseMove, 625, 510 ;empty area
-		Sleep, 300
-		Send, {LButton} ;get out of meddlesome context menus
-		Sleep, 500
-		Send, {Shift Down}
-		Sleep, 300
-		Send, {F}
-		Sleep, 300
-		Send, {Shift Up}
-		Sleep, 300
-	}
-
-	return
-}
+;F5::
+;{
+;	for index, element in Characters
+;	{
+;		;MsgBox Looking for %index%, window title %element%
+;		if WinExist(element)
+;		{
+;			WinActivate
+;		}
+;		else
+;		{
+;			MsgBox Window %element% not found.
+;			continue
+;		}
+;		Sleep, 300
+;		MouseMove, 625, 525 ;empty area
+;		Sleep, 300
+;		Send, {RButton} ; cancel pending mining action
+;		Sleep, 500
+;		Sleep, 300
+;		Send, {LButton} ;get out of meddlesome context menus
+;		Sleep, 500
+;		MouseMove, 625, 510 ;empty area
+;		Send, {Shift Down}
+;		Sleep, 300
+;		Send, {F}
+;		Sleep, 300
+;		Send, {Shift Up}
+;		Sleep, 300
+;	}
+;
+;	return
+;}
 
 ; F6 recalls drones for all clients. Also currently fires F3 (my preconfigured button for a cap stable booster)
-F6::
-{
-	for index, element in Characters
-	{
-		;MsgBox Looking for %index%, window title %element%
-		if WinExist(element)
-		{
-			WinActivate
-		}
-		else
-		{
-			MsgBox Window %element% not found.
-			continue
-		}
-		Sleep, 300
-		MouseMove, 625, 520 ;empty area
-		Sleep, 300
-		Send, {LButton}
-		Sleep, 300
-		Send, {Shift Down}
-		Sleep, 300
-		Send, {R}
-		Sleep, 300
-		Send, {Shift Up}
-		Sleep, 300
-		Send, {F3}
-		Sleep, 300
-	}
-
-	return
-}
+;F6::
+;{
+;	for index, element in Characters
+;	{
+;		;MsgBox Looking for %index%, window title %element%
+;		if WinExist(element)
+;		{
+;			WinActivate
+;		}
+;		else
+;		{
+;			MsgBox Window %element% not found.
+;			continue
+;		}
+;		Sleep, 300
+;		MouseMove, 625, 520 ;empty area
+;		Sleep, 300
+;		Send, {LButton}
+;		Sleep, 300
+;		Send, {Shift Down}
+;		Sleep, 300
+;		Send, {R}
+;		Sleep, 300
+;		Send, {Shift Up}
+;		Sleep, 300
+;		Send, {F3}
+;		Sleep, 300
+;	}
+;
+;	return
+;}
 
 F9::
 loop
