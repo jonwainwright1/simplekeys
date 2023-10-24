@@ -8,75 +8,6 @@ SetKeyDelay, 0, 50
 FileRead, CharacterFile, Characters.txt
 Characters := StrSplit(CharacterFile, ",")
 
-
-; F5 resets the weapon activations and launches drones for all clients.
-;F5::
-;{
-;	for index, element in Characters
-;	{
-;		;MsgBox Looking for %index%, window title %element%
-;		if WinExist(element)
-;		{
-;			WinActivate
-;		}
-;		else
-;		{
-;			MsgBox Window %element% not found.
-;			continue
-;		}
-;		Sleep, 300
-;		MouseMove, 625, 525 ;empty area
-;		Sleep, 300
-;		Send, {RButton} ; cancel pending mining action
-;		Sleep, 500
-;		Sleep, 300
-;		Send, {LButton} ;get out of meddlesome context menus
-;		Sleep, 500
-;		MouseMove, 625, 510 ;empty area
-;		Send, {Shift Down}
-;		Sleep, 300
-;		Send, {F}
-;		Sleep, 300
-;		Send, {Shift Up}
-;		Sleep, 300
-;	}
-;
-;	return
-;}
-
-; F6 recalls drones for all clients. Also currently fires F3 (my preconfigured button for a cap stable booster)
-;F6::
-;{
-;	for index, element in Characters
-;	{
-;		;MsgBox Looking for %index%, window title %element%
-;		if WinExist(element)
-;		{
-;			WinActivate
-;		}
-;		else
-;		{
-;			MsgBox Window %element% not found.
-;			continue
-;		}
-;		Sleep, 300
-;		MouseMove, 625, 520 ;empty area
-;		Sleep, 300
-;		Send, {LButton}
-;		Sleep, 300
-;		Send, {Shift Down}
-;		Sleep, 300
-;		Send, {R}
-;		Sleep, 300
-;		Send, {Shift Up}
-;		Sleep, 300
-;		Send, {F3}
-;		Sleep, 300
-;	}
-;
-;	return
-;}
-
 F9::
 loop
 {
@@ -92,7 +23,16 @@ loop
 	
 	; TotalCycleTime = 69000 ; safety covetor cycle time - mining laser cycle time + 10 seconds
 	; TotalCycleTime = 65000 ; tightening up the cycle time for (ideally) yield increases
-	TotalCycleTime = 74000 ; loosen cycle to allow for porpoise to drive
+	; TotalCycleTime = 74000 ; loosen cycle to allow for porpoise to drive
+	; Orca + Hulk + A Crystals + Exhumer 4 = 72 second cycle. 
+	; Orca + Hulk + B Crystals + Exhumer 4 = 57.6 second cycle.
+	; Orca + Hulk + A Crystals + Exhumer 5 = 69.6 second cycle. 
+	; Orca + Hulk + B Crystals + Exhumer 5 = 55.7 second cycle.
+	; Orca + Covetor + A Crystals = 57.8
+	; Orca + Covetor + B Crystals = 72.2
+	CycleTime = 72000
+	BufferRequired = 8000
+	TotalCycleTime := CycleTime + BufferRequired
 	CycleTimeVariance = 1.1
 	FastSleep = 300
 	LongSleep = 700
@@ -121,7 +61,7 @@ loop
 		}
 
 
-		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 		
 		MouseMove, 55, 50 ; Active Ship Location
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
@@ -131,47 +71,8 @@ loop
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 		Send, {LButton} ; ensure we click active ship so we aren't in a loop
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-		
-		MouseMove, 230, 125 ; First icon in mining hold
-		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-		Send, {LButton}
 
-
-		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-		Send, {RButton}
-		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
-		
-		
-		MouseMove, 260, 365 ; absolute location of 'select all' here?
-		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-		Send, {LButton}
-		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-		
-		
-		MouseMove, 230, 125 ; First icon in mining hold
-		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-		Send, {RButton}
-		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
-		
-		
-		MouseMove, 260, 200 ; guesstimate of 'compress'
-		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-		Send, {LButton}
-		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
-		
-		; removing this as compress is now free floating
-		;MouseMove 125, 60 ; guesstimate of  docked 'compress' tab
-		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-		;Send, {LButton}
-		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
-
-
-		;MouseMove 775, 430 ; 'compress' button on docked compress window
-		MouseMove 800, 605 ; 'compress' button on free floating compress window
-		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-		Send, {LButton}
-		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
-
+		;================================== MINING ============================================
 		targetLine1 := 0
 		targetLine2 := 1
 
@@ -226,34 +127,21 @@ loop
 		Send, {Ctrl Down}
 		Send, {LButton}
 		Send, {Ctrl Up}
-
-		; attempting to close docked compress window each iteration to correct for nonsense		
-		; SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
-		; MouseMove 125, 60 ; guesstimate of  docked 'compress' tab
-		; SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-		; Send, {RButton}
-		; SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
-		; MouseMove, 155, 73 ; guesstimate to close compress window
-		; SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-		; Send, {LButton}
-		; SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
 		
+		;================================== COMPRESS WINDOW CLEANUP ============================================
 		;; attempting to close free floating compress window		
 		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
 		MouseMove 842, 520 ; guesstimate of x on free floating compress window
-		; MouseMove 125, 60 ; guesstimate of  docked 'compress' tab
+
+		; some additional sleep cycles to allow targeting to do it's thing
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-		; Send, {RButton}
 		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
-		; MouseMove, 155, 73 ; guesstimate to close compress window
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+		
 		Send, {LButton}
 		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+		;================================== COMPRESS WINDOW CLEANUP END ============================================
 		
-		; wait for target lock
-		; SleepAndUpdateTotalCycleTime(ShortWait, TotalCycleTime)
-		; temporarily removing the wait here as the new UI manipulation to close the compress window is actually longer thant this wait		
-
 		; fire one laser at each target
 		MouseMove 950, overlayEntryOne ; first entry in overlay
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
@@ -266,9 +154,49 @@ loop
 		Send, {LButton}    
 		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
 		Send, {F2}
+		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+		;================================== END MINING ============================================
+		
+		;==================================COMPRESSION============================================
+		MouseMove, 230, 125 ; First icon in mining hold
+		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+		Send, {LButton}
+
+
+		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+		Send, {RButton}
 		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
 		
+		
+		MouseMove, 260, 365 ; absolute location of 'select all' here?
+		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+		Send, {LButton}
+		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+		
+		
+		MouseMove, 230, 125 ; First icon in mining hold
+		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+		Send, {RButton}
 		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+		
+		
+		MouseMove, 260, 200 ; guesstimate of 'compress'
+		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+		Send, {LButton}
+		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+		
+		; additional sleep cycles as compress button takes a bit to come online
+		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+
+
+		MouseMove 800, 605 ; 'compress' button on free floating compress window
+		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+		Send, {LButton}
+		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+		;================================== END COMPRESSION============================================
+		
+		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 
 	}
 	;MsgBox Time until next cycle is %TotalCycleTime%
