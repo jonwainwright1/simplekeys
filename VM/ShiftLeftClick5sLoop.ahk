@@ -13,4 +13,4 @@ loop
 	Sleep, 5000 ; Delay in milliseconds
 }
 return
-F8::ExitApp
+F8::Pause,Toggle
