@@ -10,7 +10,7 @@ loop
 	Send, {Shift Down}
 	Send, {LButton}
 	Send, {Shift Up}
-	Sleep, 5000 ; Delay in milliseconds
+	Sleep, 1200 ; Delay in milliseconds
 }
 return
 F8::Pause,Toggle

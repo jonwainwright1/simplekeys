@@ -7,10 +7,57 @@ SetWorkingDir %A_ScriptDir%  ; Ensures a consistent starting directory.
 F11::
 loop
 {
-	Sleep, 500
+	Sleep, 2500
 	; enter the stationary harvestor inventory
-	Send {E}
+	;Send {E}
 	Sleep, 500
+
+	Random randHarv, 0, 100
+
+	HarvY := 355
+
+	if (randHarv < 33)
+	{
+		HarvY := 355
+	}
+	else if (randHarv > 33 and randHarv < 66)
+	{
+		HarvY := 365
+	}
+	else if (randHarv > 67)
+	{
+		HarvY := 375
+	}
+	else
+	{
+		HarvY := 365
+	}
+
+	; attempt to select the selected harv fac
+	Send {Shift Down}
+	Sleep 100
+	Send {E}
+	Sleep 100
+	Send {Shift Up}
+	Sleep 500
+	
+	Sleep 500
+	MouseMove 715,HarvY
+	Sleep 500
+	Send {LButton}
+	Sleep 500
+	MouseMove 715,(HarvY-5)
+	Sleep 500
+	Send {LButton}
+	Sleep 500
+	MouseMove 710,HarvY
+	Sleep 500
+	Send {LButton}
+	Sleep 500
+	MouseMove 715,(HarvY-2)
+	Sleep 500
+	Send {LButton}
+	Sleep 1500
 	
 	GasWait = 1200
 
@@ -123,7 +170,7 @@ loop
 	Send {E}
 	
 	; wait for harvestor to reload
-	Random rand, 10000, 30000
+	Random rand, 4000, 8000
 	Sleep rand
 }
 
