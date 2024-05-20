@@ -1,0 +1,5 @@
+Generic Icons are 50x50 at 1280x720
+
+350,350 is the first inventory space for a truck in a typical UI
+600,200 is the first inventory space for the supply depot
+585,160 is the first category on a supply depot

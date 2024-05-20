@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Pixel Coordinates</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            position: relative;
+        }
+        .coordinates {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 5px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        img {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="image1.jpg" alt="Image" id="image">
+        <div class="coordinates" id="coordinates">x: 0, y: 0</div>
+    </div>
+
+    <script>
+        const img = document.getElementById('image');
+        const coords = document.getElementById('coordinates');
+
+        img.addEventListener('mousemove', (event) => {
+            const rect = img.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+            coords.textContent = `x: ${Math.round(x)}, y: ${Math.round(y)}`;
+        });
+
+        img.addEventListener('mouseleave', () => {
+            coords.textContent = 'x: 0, y: 0';
+        });
+    </script>
+</body>
+</html>
