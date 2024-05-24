@@ -1,0 +1,81 @@
+#NoEnv  ; Recommended for performance and compatibility with future AutoHotkey releases.
+; #Warn  ; Enable warnings to assist with detecting common errors.
+SendMode Input  ; Recommended for new scripts due to its superior speed and reliability.
+SetWorkingDir %A_ScriptDir%  ; Ensures a consistent starting directory.
+
+
+F7::
+	Sleep, 500
+	Send {E}
+	Sleep, 500
+	loop 9
+	{
+		GatheringWait = 10000
+		TargetX = 720
+		TargetY = 350
+		BriefPause = 200
+		; train car icons are 24 pixels
+		FirstTrainCarX = 277
+		FirstTrainCarY = 332
+		TrainCarIconXSize = 24
+		TargetTrainCarX := FirstTrainCarX 
+		
+		loop 4
+		{
+			MouseMove TargetTrainCarX,FirstTrainCarY
+			Sleep, BriefPause 
+			Send, {LButton}
+			Sleep, BriefPause 
+			;gas icon (first icon in stockpile)
+			MouseMove TargetX,TargetY
+			Sleep, BriefPause 
+			Send, {Shift Down}
+			Send, {LButton}
+			Send, {Shift Up}
+			Sleep GatheringWait 
+			;iterate train car location
+			TargetTrainCarX := TargetTrainCarX + TrainCarIconXSize 
+		}
+
+		Random rand2, 1000, 3000
+	    	Sleep rand2
+	}
+	
+	;leave liquid container inventory
+	Send {E}
+	
+	; 180 seconds of training, try to switch maps
+	Send {S Down}
+	Sleep, 180000
+	Send {S Up}
+	Sleep 200
+	Send {E}
+	
+	; 2 minutes map transitions as a buffer
+	Sleep 120000
+
+	; 180 seconds of training
+	Send {S Down}
+	Sleep, 180000
+	Send {S Up}
+	Sleep, 500
+	
+return
+
+F8::
+	; 180 seconds of training, try to switch maps
+	Send {S Down}
+	Sleep, 180000
+	Send {S Up}
+	Sleep 200
+	Send {E}
+	
+	; 2 minutes map transitions as a buffer
+	Sleep 120000
+
+	; 180 seconds of training
+	Send {W Down}
+	Sleep, 180000
+	Send {W Up}
+	Sleep, 500
+return
