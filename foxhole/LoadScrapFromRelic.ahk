@@ -3,6 +3,8 @@
 SendMode Input  ; Recommended for new scripts due to its superior speed and reliability.
 SetWorkingDir %A_ScriptDir%  ; Ensures a consistent starting directory.
 
+IsWForward := 0
+
 
 F7::
 	Sleep, 500
@@ -43,39 +45,95 @@ F7::
 	
 	;leave liquid container inventory
 	Send {E}
+
+	if (IsWForward = 1)
+	{
+		; 180 seconds of training
+		Send {W Down}
+		Sleep, 180000
+		Send {W Up}
+		Sleep, 500
+	}
+	else
+	{
+		; 180 seconds of training
+		Send {S Down}
+		Sleep, 180000
+		Send {S Up}
+		Sleep, 500
+	}
 	
-	; 180 seconds of training, try to switch maps
-	Send {S Down}
-	Sleep, 180000
-	Send {S Up}
 	Sleep 200
 	Send {E}
-	
 	; 2 minutes map transitions as a buffer
 	Sleep 120000
 
-	; 180 seconds of training
-	Send {S Down}
-	Sleep, 180000
-	Send {S Up}
-	Sleep, 500
+	if (IsWForward = 1)
+	{
+		; 180 seconds of training
+		Send {W Down}
+		Sleep, 180000
+		Send {W Up}
+		Sleep, 500
+	}
+	else
+	{
+		; 180 seconds of training
+		Send {S Down}
+		Sleep, 180000
+		Send {S Up}
+		Sleep, 500
+	}
 	
 return
 
 F8::
-	; 180 seconds of training, try to switch maps
-	Send {S Down}
-	Sleep, 180000
-	Send {S Up}
+	if (IsWForward = 1)
+	{
+		; 180 seconds of training
+		Send {S Down}
+		Sleep, 180000
+		Send {S Up}
+		Sleep, 500
+	}
+	else
+	{
+		; 180 seconds of training
+		Send {W Down}
+		Sleep, 180000
+		Send {W Up}
+		Sleep, 500
+	}
+
+	
 	Sleep 200
 	Send {E}
-	
 	; 2 minutes map transitions as a buffer
 	Sleep 120000
 
-	; 180 seconds of training
-	Send {W Down}
-	Sleep, 180000
-	Send {W Up}
-	Sleep, 500
+	if (IsWForward = 0)
+	{
+		IsWForward := 1
+	}
+	else
+	{
+		IsWForward := 0
+	}
+	
+	if (IsWForward = 1)
+	{
+		; 180 seconds of training
+		Send {S Down}
+		Sleep, 180000
+		Send {S Up}
+		Sleep, 500
+	}
+	else
+	{
+		; 180 seconds of training
+		Send {W Down}
+		Sleep, 180000
+		Send {W Up}
+		Sleep, 500
+	}
 return
