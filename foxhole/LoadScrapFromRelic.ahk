@@ -20,7 +20,9 @@ F7::
 		FirstTrainCarX = 277
 		FirstTrainCarY = 332
 		TrainCarIconXSize = 24
-		TargetTrainCarX := FirstTrainCarX 
+		TargetTrainCarX := FirstTrainCarX
+		RailDrivingDuration = 180000
+		MapTransitionDelay = 80000
 		
 		loop 4
 		{
@@ -48,17 +50,15 @@ F7::
 
 	if (IsWForward = 1)
 	{
-		; 180 seconds of training
 		Send {W Down}
-		Sleep, 180000
+		Sleep, RailDrivingDuration 
 		Send {W Up}
 		Sleep, 500
 	}
 	else
 	{
-		; 180 seconds of training
 		Send {S Down}
-		Sleep, 180000
+		Sleep, RailDrivingDuration 
 		Send {S Up}
 		Sleep, 500
 	}
@@ -66,21 +66,19 @@ F7::
 	Sleep 200
 	Send {E}
 	; 2 minutes map transitions as a buffer
-	Sleep 120000
+	Sleep MapTransitionDelay 
 
 	if (IsWForward = 1)
 	{
-		; 180 seconds of training
 		Send {W Down}
-		Sleep, 180000
+		Sleep, RailDrivingDuration 
 		Send {W Up}
 		Sleep, 500
 	}
 	else
 	{
-		; 180 seconds of training
 		Send {S Down}
-		Sleep, 180000
+		Sleep, RailDrivingDuration 
 		Send {S Up}
 		Sleep, 500
 	}
@@ -92,7 +90,7 @@ F8::
 	{
 		; 180 seconds of training
 		Send {S Down}
-		Sleep, 180000
+		Sleep, RailDrivingDuration 
 		Send {S Up}
 		Sleep, 500
 	}
@@ -100,7 +98,7 @@ F8::
 	{
 		; 180 seconds of training
 		Send {W Down}
-		Sleep, 180000
+		Sleep, RailDrivingDuration 
 		Send {W Up}
 		Sleep, 500
 	}
@@ -109,7 +107,7 @@ F8::
 	Sleep 200
 	Send {E}
 	; 2 minutes map transitions as a buffer
-	Sleep 120000
+	Sleep MapTransitionDelay 
 
 	if (IsWForward = 0)
 	{
@@ -124,7 +122,7 @@ F8::
 	{
 		; 180 seconds of training
 		Send {S Down}
-		Sleep, 180000
+		Sleep, RailDrivingDuration 
 		Send {S Up}
 		Sleep, 500
 	}
@@ -132,7 +130,7 @@ F8::
 	{
 		; 180 seconds of training
 		Send {W Down}
-		Sleep, 180000
+		Sleep, RailDrivingDuration 
 		Send {W Up}
 		Sleep, 500
 	}
