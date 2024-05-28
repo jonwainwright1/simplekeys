@@ -7,7 +7,7 @@ IsWForward := 0
 
 
 F7::
-	Sleep, 500
+	Sleep, 5000
 	Send {E}
 	Sleep, 500
 	loop 9
@@ -21,8 +21,11 @@ F7::
 		FirstTrainCarY = 332
 		TrainCarIconXSize = 24
 		TargetTrainCarX := FirstTrainCarX
-		RailDrivingDuration = 180000
-		MapTransitionDelay = 80000
+		RailDrivingDuration = 240000
+		ClahstraToWeatheredBorder = 300000
+		WeatheredBorderToRefinery = 240000
+		RefineryToWeatheredBorder = 300000
+		MapTransitionDelay = 60000
 		
 		loop 4
 		{
@@ -47,38 +50,40 @@ F7::
 	
 	;leave liquid container inventory
 	Send {E}
-
+	
+	;head to weathered
 	if (IsWForward = 1)
 	{
 		Send {W Down}
-		Sleep, RailDrivingDuration 
+		Sleep, ClahstraToWeatheredBorder 
 		Send {W Up}
 		Sleep, 500
 	}
 	else
 	{
 		Send {S Down}
-		Sleep, RailDrivingDuration 
+		Sleep, ClahstraToWeatheredBorder 
 		Send {S Up}
 		Sleep, 500
 	}
 	
 	Sleep 200
 	Send {E}
-	; 2 minutes map transitions as a buffer
+	; wait for map change
 	Sleep MapTransitionDelay 
 
+	; head to refinery
 	if (IsWForward = 1)
 	{
 		Send {W Down}
-		Sleep, RailDrivingDuration 
+		Sleep, WeatheredBorderToRefinery 
 		Send {W Up}
 		Sleep, 500
 	}
 	else
 	{
 		Send {S Down}
-		Sleep, RailDrivingDuration 
+		Sleep, WeatheredBorderToRefinery 
 		Send {S Up}
 		Sleep, 500
 	}
@@ -90,7 +95,7 @@ F8::
 	{
 		; 180 seconds of training
 		Send {S Down}
-		Sleep, RailDrivingDuration 
+		Sleep, RefineryToWeatheredBorder 
 		Send {S Up}
 		Sleep, 500
 	}
@@ -98,7 +103,7 @@ F8::
 	{
 		; 180 seconds of training
 		Send {W Down}
-		Sleep, RailDrivingDuration 
+		Sleep, RefineryToWeatheredBorder 
 		Send {W Up}
 		Sleep, 500
 	}
@@ -106,31 +111,29 @@ F8::
 	
 	Sleep 200
 	Send {E}
-	; 2 minutes map transitions as a buffer
+	; map transition buffer
 	Sleep MapTransitionDelay 
 
-	if (IsWForward = 0)
-	{
-		IsWForward := 1
-	}
-	else
-	{
-		IsWForward := 0
-	}
+	;if (IsWForward = 0)
+	;{
+	;	IsWForward := 1
+	;}
+	;else
+	;{
+	;	IsWForward := 0
+	;}
 	
 	if (IsWForward = 1)
 	{
-		; 180 seconds of training
 		Send {S Down}
-		Sleep, RailDrivingDuration 
+		Sleep, ClahstraToWeatheredBorder 
 		Send {S Up}
 		Sleep, 500
 	}
 	else
 	{
-		; 180 seconds of training
 		Send {W Down}
-		Sleep, RailDrivingDuration 
+		Sleep, ClahstraToWeatheredBorder 
 		Send {W Up}
 		Sleep, 500
 	}
