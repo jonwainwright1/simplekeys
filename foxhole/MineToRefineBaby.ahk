@@ -7,6 +7,9 @@ SetWorkingDir %A_ScriptDir%  ; Ensures a consistent starting directory.
 F11::
 loop
 {
+	; TimeToRefinery := 240000
+	TimeToRefinery := 285000
+	TimeToHome := 360000
 
 	InventoryStartX := 260
 	InventoryStartY := 180
@@ -179,7 +182,7 @@ loop
 
 	; 240 seconds of training, try to switch maps
 	Send {W Down}
-	Sleep, 240000
+	Sleep, 285000
 	Send {W Up}
 	Sleep 200
 
@@ -292,7 +295,7 @@ loop
 
 	; 360 seconds of training back to mine to repeat
 	Send {S Down}
-	Sleep, 360000
+	Sleep, TimeToHome
 	Send {S Up}
 	Sleep 200
 }
