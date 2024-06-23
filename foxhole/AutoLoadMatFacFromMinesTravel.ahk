@@ -22,6 +22,80 @@ loop
 	StockpileX := 800
 	StockpileY := 175
 	GasWait := 3000
+
+	Send, {E}
+	Sleep, 1200
+	Send, {Shift Down}
+	Sleep, 200
+	MouseMove InventoryStartX, InventoryStartY
+	Sleep, 200
+	Send, {LButton}
+	Sleep, 200
+	MouseMove InventoryStartX, (InventoryStartY + (InventorySpacing * 1))
+	Sleep, 200
+	Send, {LButton}
+	Sleep, 200
+	MouseMove InventoryStartX, (InventoryStartY + (InventorySpacing * 2))
+	Sleep, 200
+	Send, {LButton}
+	Sleep, 200
+	MouseMove (InventoryStartX + (InventorySpacing * 1)), InventoryStartY
+	Sleep, 200
+	Send, {LButton}
+	Sleep, 200
+	MouseMove (InventoryStartX + (InventorySpacing * 1)), (InventoryStartY + (InventorySpacing * 1))
+	Sleep, 200
+	Send, {LButton}
+	Sleep, 200
+	MouseMove (InventoryStartX + (InventorySpacing * 1)),  (InventoryStartY + (InventorySpacing * 2))
+	Sleep, 200
+	Send, {LButton}
+	Sleep, 200
+	MouseMove (InventoryStartX + (InventorySpacing * 2)), InventoryStartY
+	Sleep, 200
+	Send, {LButton}
+	Sleep, 200
+	MouseMove (InventoryStartX + (InventorySpacing * 2)), (InventoryStartY + (InventorySpacing * 1))
+	Sleep, 200
+	Send, {LButton}
+	Sleep, 200
+	MouseMove (InventoryStartX + (InventorySpacing * 2)),  (InventoryStartY + (InventorySpacing * 2))
+	Sleep, 200
+	Send, {LButton}
+	Sleep, 200
+	MouseMove (InventoryStartX + (InventorySpacing * 3)), InventoryStartY
+	Sleep, 200
+	Send, {LButton}
+	Sleep, 200
+	MouseMove (InventoryStartX + (InventorySpacing * 3)), (InventoryStartY + (InventorySpacing * 1))
+	Sleep, 200
+	Send, {LButton}
+	Sleep, 200
+	MouseMove (InventoryStartX + (InventorySpacing * 3)),  (InventoryStartY + (InventorySpacing * 2))
+	Sleep, 200
+	Send, {LButton}
+	Sleep, 200
+	MouseMove (InventoryStartX + (InventorySpacing * 4)), InventoryStartY
+	Sleep, 200
+	Send, {LButton}
+	Sleep, 200
+	MouseMove (InventoryStartX + (InventorySpacing * 4)), (InventoryStartY + (InventorySpacing * 1))
+	Sleep, 200
+	Send, {LButton}
+	Sleep, 200
+	MouseMove (InventoryStartX + (InventorySpacing * 4)),  (InventoryStartY + (InventorySpacing * 2))
+	Sleep, 200
+	Send, {LButton}
+	Sleep, 1000
+	Send, {Shift Up}
+	Sleep, 200
+	Send, {E}
+	Sleep, 200
+	;end load coal
+
+
+
+
 	; travel to mines
 	Sleep 500
 	Send {S Down}

@@ -182,7 +182,7 @@ loop
 
 	; 240 seconds of training, try to switch maps
 	Send {W Down}
-	Sleep, 285000
+	Sleep, TimeToRefinery
 	Send {W Up}
 	Sleep 200
 

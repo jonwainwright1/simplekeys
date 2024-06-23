@@ -7,6 +7,7 @@ SetWorkingDir %A_ScriptDir%  ; Ensures a consistent starting directory.
 F11::
 loop
 {
+	Sleep 5000
 	;select public stash (first option dropdown)
 	;Sleep 500
 	;MouseMove 894, 160
@@ -82,13 +83,9 @@ loop
 	; move BACKWARD to factory
 	Sleep 500
 	Send {S Down}
-	Sleep 1400
+	Sleep 9000
 	Send {S Up}
-	Sleep 1700
-	Send {W Down}
-	Sleep 400
-	Send {W Up}
-	Sleep 500
+	Sleep 200
 
 	;PublicQueueButton 830,160
 	;MedicalSuppliesButton 590,160
@@ -277,14 +274,9 @@ loop
 	; move FORWARD to storage depot
 	Sleep 500
 	Send {W Down}
-	Sleep 1200
+	Sleep 9000
 	Send {W Up}
-	Sleep 1100
-	Send {S Down}
-	Sleep 400
-	Send {S Up}
-	Sleep 500
-
+	Sleep 200
 
 	;open storage depot
 	Sleep 500
