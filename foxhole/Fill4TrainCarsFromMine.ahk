@@ -9,7 +9,7 @@ loop
 {
 	; TimeToRefinery := 240000
 	TimeToRefinery := 5000
-	TimeToHome := 6000
+	TimeToHome := 7000
 
 	InventoryStartX := 260
 	InventoryStartY := 180
@@ -180,6 +180,12 @@ loop
 	Send {E}
 	Sleep 500
 
+	; 360 seconds of training back to mine to repeat
+	Send {S Down}
+	Sleep, TimeToHome
+	Send {S Up}
+	Sleep 200
+
 	; 240 seconds of training, try to switch maps
 	Send {W Down}
 	Sleep, TimeToRefinery
@@ -187,11 +193,7 @@ loop
 	Sleep 200
 
 
-	; 360 seconds of training back to mine to repeat
-	Send {S Down}
-	Sleep, TimeToHome
-	Send {S Up}
-	Sleep 200
+
 }
 
 F12::
