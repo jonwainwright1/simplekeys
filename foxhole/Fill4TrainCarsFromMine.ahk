@@ -9,7 +9,7 @@ loop
 {
 	; TimeToRefinery := 240000
 	TimeToRefinery := 5000
-	TimeToHome := 7000
+	TimeToHome := 27000
 
 	InventoryStartX := 260
 	InventoryStartY := 180
