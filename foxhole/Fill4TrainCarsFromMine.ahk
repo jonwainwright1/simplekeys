@@ -182,13 +182,13 @@ loop
 
 	; 360 seconds of training back to mine to repeat
 	Send {S Down}
-	Sleep, TimeToHome
+	Sleep, TimeToRefinery
 	Send {S Up}
 	Sleep 200
 
 	; 240 seconds of training, try to switch maps
 	Send {W Down}
-	Sleep, TimeToRefinery
+	Sleep, TimeToHome
 	Send {W Up}
 	Sleep 200
 

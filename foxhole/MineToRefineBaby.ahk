@@ -7,8 +7,8 @@ SetWorkingDir %A_ScriptDir%  ; Ensures a consistent starting directory.
 F11::
 loop
 {
-	; TimeToRefinery := 240000
-	TimeToRefinery := 285000
+	TimeToRefinery := 240000
+	;  TimeToRefinery := 285000
 	TimeToHome := 360000
 
 	InventoryStartX := 260
