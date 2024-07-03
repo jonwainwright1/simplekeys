@@ -92,8 +92,9 @@ loop
 	
 	; TotalCycleTime = 69000 ; safety covetor cycle time - mining laser cycle time + 10 seconds
 	; TotalCycleTime = 65000 ; tightening up the cycle time for (ideally) yield increases
-	TotalCycleTime = 74000 ; loosen cycle to allow for porpoise to drive
-	CycleTimeVariance = 1.1
+	; TotalCycleTime = 74000 ; loosen cycle to allow for porpoise to drive
+	TotalCycleTime = 1020000 ; loosen cycle to allow for porpoise to drive
+	CycleTimeVariance = 1.0
 	FastSleep = 300
 	LongSleep = 700
 	ShortWait = 2250
