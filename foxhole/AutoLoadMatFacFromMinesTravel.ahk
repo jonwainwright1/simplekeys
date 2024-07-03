@@ -306,7 +306,27 @@ loop
 	Sleep, 750
 	
 	; wait for harvestor to reload
-	Random rand, 2500000, 3000000
+	Random rand, 600000, 700000
+	Sleep rand
+	; apparently Ui manip isn't enough to prevent idle removal
+	Sleep 500
+	Send {W}
+	Sleep 200
+	Sleep 500
+	Send {W}
+	Sleep 500
+	Send {W}
+	Sleep 200
+	Sleep 500
+	Send {S}
+	Sleep 200
+	Sleep 500
+	Send {S}
+	Sleep 500
+	Send {S}
+	Sleep 200
+	; wait for harvestor to reload
+	Random rand, 600000, 700000
 	Sleep rand
 }
 
