@@ -5,7 +5,7 @@ SetWorkingDir %A_ScriptDir%
 
 SetKeyDelay, 0, 50
 
-CurrentIndex := 1
+CurrentIndex := 0
 EstimatedLineSize = 24
     
 ; Core - F1
@@ -292,12 +292,16 @@ loop
 		; iterate index and go again
 		CurrentIndex := CurrentIndex + 1
 
-		if (CurrentIndex = 4)
+		if (CurrentIndex = 3)
 		{
 			MsgBox Pause for reload and discharge. OK to continue.
 		}
 		
-		if (CurrentIndex = 8)
+		if (CurrentIndex = 6)
+		{
+			MsgBox Pause for reload and discharge. OK to continue.
+		}
+		if (CurrentIndex = 9)
 		{
 			MsgBox Pause for reload and discharge. OK to continue.
 		}
