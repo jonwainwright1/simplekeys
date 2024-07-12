@@ -285,6 +285,25 @@ loop
 		Send, {F1}
 		Sleep 500
 
+		; refuel fuel bay from fleet hangar
+		MouseMove, 230, 125 ; First icon in fleet hangar
+		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+		Send, {LButton Down}
+		
+		
+		MouseMove, 50, 190 ; location of fuel bay
+		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+		Send, {LButton Up}
+		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+		
+		
+		MouseMove, 600, 500 ; confirmation OK
+		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+		Send, {LButton}
+		SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+
+		;end fuel bay refuel
+
 		; wait 75 seconds minutes
 		; Sleep 85000
 		Sleep 170000
@@ -292,19 +311,19 @@ loop
 		; iterate index and go again
 		CurrentIndex := CurrentIndex + 1
 
-		if (CurrentIndex = 3)
-		{
-			MsgBox Pause for reload and discharge. OK to continue.
-		}
-		
-		if (CurrentIndex = 6)
-		{
-			MsgBox Pause for reload and discharge. OK to continue.
-		}
-		if (CurrentIndex = 9)
-		{
-			MsgBox Pause for reload and discharge. OK to continue.
-		}
+		;if (CurrentIndex = 3)
+		;{
+		;	MsgBox Pause for reload and discharge. OK to continue.
+		;}
+		;
+		;if (CurrentIndex = 6)
+		;{
+		;	MsgBox Pause for reload and discharge. OK to continue.
+		;}
+		;if (CurrentIndex = 9)
+		;{
+		;	MsgBox Pause for reload and discharge. OK to continue.
+		;}
 	}
 }
 return
