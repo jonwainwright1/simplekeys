@@ -306,12 +306,22 @@ loop
 	Send, {LButton}
 	Send, {Shift Up}
 	Sleep 500
-	MouseMove RefineryRecipeX, RefineryDieselY 
-	Sleep, 200
-	Send, {Shift Down}
-	Send, {LButton}
-	Send, {Shift Up}
-	Sleep 500
+	;MouseMove RefineryRecipeX, RefineryDieselY 
+	;Sleep, 200
+	;Send, {Shift Down}
+	;Send, {LButton}
+	;Send, {Shift Up}
+	;Sleep 500
+
+
+		; submit all
+		MouseMove 350, 377
+		Send, {RButton}
+		Sleep, 500
+		MouseMove 360, 432
+		Sleep, 750
+		Send, {LButton}
+		Sleep, 750
 	
 	;second train car
 	MouseMove (TrainStartX + (TrainSpacing * 2)), TrainStartY
@@ -331,12 +341,23 @@ loop
 	Send, {LButton}
 	Send, {Shift Up}
 	Sleep 500
-	MouseMove RefineryRecipeX, RefineryDieselY 
-	Sleep, 200
-	Send, {Shift Down}
-	Send, {LButton}
-	Send, {Shift Up}
-	Sleep 500
+	;MouseMove RefineryRecipeX, RefineryDieselY 
+	;;Sleep, 200
+	;Send, {Shift Down}
+	;Send, {LButton}
+	;Send, {Shift Up}
+	;Sleep 500
+
+
+		; submit all
+		MouseMove 350, 377
+		Send, {RButton}
+		Sleep, 500
+		MouseMove 360, 432
+		Sleep, 750
+		Send, {LButton}
+		Sleep, 750
+
 
 	;third train car
 	MouseMove (TrainStartX + (TrainSpacing * 3)), TrainStartY
@@ -356,12 +377,21 @@ loop
 	Send, {LButton}
 	Send, {Shift Up}
 	Sleep 500
-	MouseMove RefineryRecipeX, RefineryDieselY 
-	Sleep, 200
-	Send, {Shift Down}
-	Send, {LButton}
-	Send, {Shift Up}
-	Sleep 500
+	;MouseMove RefineryRecipeX, RefineryDieselY 
+	;Sleep, 200
+	;Send, {Shift Down}
+	;Send, {LButton}
+	;Send, {Shift Up}
+	;Sleep 500
+
+		; submit all
+		MouseMove 350, 377
+		Send, {RButton}
+		Sleep, 500
+		MouseMove 360, 432
+		Sleep, 750
+		Send, {LButton}
+		Sleep, 750
 
 	;fourth train car
 	MouseMove (TrainStartX + (TrainSpacing * 4)), TrainStartY
@@ -381,12 +411,22 @@ loop
 	Send, {LButton}
 	Send, {Shift Up}
 	Sleep 500
-	MouseMove RefineryRecipeX, RefineryDieselY 
-	Sleep, 200
-	Send, {Shift Down}
-	Send, {LButton}
-	Send, {Shift Up}
-	Sleep 500
+	;MouseMove RefineryRecipeX, RefineryDieselY 
+	;Sleep, 200
+	;Send, {Shift Down}
+	;Send, {LButton}
+	;Send, {Shift Up}
+	;Sleep 500
+
+		; submit all
+		MouseMove 350, 377
+		Send, {RButton}
+		Sleep, 500
+		MouseMove 360, 432
+		Sleep, 750
+		Send, {LButton}
+		Sleep, 750
+
 
 	; leave refinery
 	Send {E}
