@@ -9,7 +9,7 @@ loop
 {
 	Send, {R}
 	Sleep, 2000 ; Delay in milliseconds
-	Send, {LRButton}
+	Send, {LButton}
 	Sleep, 2000
 }
 return
