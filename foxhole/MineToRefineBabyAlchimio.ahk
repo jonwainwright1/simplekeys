@@ -293,14 +293,15 @@ loop
 	Sleep, 200
 	Send, {LButton}
 	Sleep, 200
-	;set queues icon (first icon in stockpile)
-	MouseMove RefineryRecipeX, RefineryEmatsY
+
+	MouseMove RefineryRecipeX, RefineryBmatsY 
 	Sleep, 200
 	Send, {Shift Down}
 	Send, {LButton}
 	Send, {Shift Up}
 	Sleep 500
-	MouseMove RefineryRecipeX, RefineryBmatsY 
+	;set queues icon (first icon in stockpile)
+	MouseMove RefineryRecipeX, RefineryEmatsY
 	Sleep, 200
 	Send, {Shift Down}
 	Send, {LButton}
@@ -328,14 +329,15 @@ loop
 	Sleep, 200
 	Send, {LButton}
 	Sleep, 200
-	;set queues icon (first icon in stockpile)
-	MouseMove RefineryRecipeX, RefineryEmatsY
+
+	MouseMove RefineryRecipeX, RefineryBmatsY 
 	Sleep, 200
 	Send, {Shift Down}
 	Send, {LButton}
 	Send, {Shift Up}
 	Sleep 500
-	MouseMove RefineryRecipeX, RefineryBmatsY 
+	;set queues icon (first icon in stockpile)
+	MouseMove RefineryRecipeX, RefineryEmatsY
 	Sleep, 200
 	Send, {Shift Down}
 	Send, {LButton}
@@ -364,14 +366,14 @@ loop
 	Sleep, 200
 	Send, {LButton}
 	Sleep, 200
-	;set queues icon (first icon in stockpile)
-	MouseMove RefineryRecipeX, RefineryEmatsY
+	MouseMove RefineryRecipeX, RefineryBmatsY 
 	Sleep, 200
 	Send, {Shift Down}
 	Send, {LButton}
 	Send, {Shift Up}
 	Sleep 500
-	MouseMove RefineryRecipeX, RefineryBmatsY 
+	;set queues icon (first icon in stockpile)
+	MouseMove RefineryRecipeX, RefineryEmatsY
 	Sleep, 200
 	Send, {Shift Down}
 	Send, {LButton}
@@ -399,13 +401,14 @@ loop
 	Send, {LButton}
 	Sleep, 200
 	;set queues icon (first icon in stockpile)
-	MouseMove RefineryRecipeX, RefineryEmatsY
+	MouseMove RefineryRecipeX, RefineryBmatsY 
 	Sleep, 200
 	Send, {Shift Down}
 	Send, {LButton}
 	Send, {Shift Up}
 	Sleep 500
-	MouseMove RefineryRecipeX, RefineryBmatsY 
+	;set queues icon (first icon in stockpile)
+	MouseMove RefineryRecipeX, RefineryEmatsY
 	Sleep, 200
 	Send, {Shift Down}
 	Send, {LButton}
