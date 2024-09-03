@@ -5,6 +5,9 @@ SetWorkingDir %A_ScriptDir%  ; Ensures a consistent starting directory.
 
 
 F11::
+
+Sleep, 5000
+
 loop
 {
 	;TimeToRefinery := 240000
