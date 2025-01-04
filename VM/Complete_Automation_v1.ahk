@@ -5,7 +5,6 @@ SetWorkingDir %A_ScriptDir%
 
 SetKeyDelay, 0, 50
 
-CurrentIndex := 0
 EstimatedLineSize = 24
     
 ; Core - F1
@@ -17,11 +16,57 @@ Characters := StrSplit(CharacterFile, ",")
 FileRead, LinksFile, Links.txt
 Links := StrSplit(LinksFile, ",")
 
+URL := "https://k4nrzqqppg.execute-api.us-east-1.amazonaws.com/default/MiningStream"
+HttpObj := ComObjCreate("WinHttp.WinHttpRequest.5.1")
+
+System := "Adahum"
+; current index is the belt you'd like to start from (+1, so 0 is the top belt on the overview)
+CurrentIndex := 0
+; final index is number of belts in system or number you want to stop after
+FinalIndex := 14
+
 F9::
 
 Sleep 5000
 
 ; testing just a single barge mining
+
+
+for index3, element3 in Characters
+{
+	;MsgBox Looking for %index3%, window title %element3%
+	if WinExist(element3)
+	{
+		WinActivate
+	}
+	else
+	{
+		MsgBox Window %element3% not found.
+		continue
+	}
+
+	PrepareToMine()
+}
+
+Sleep 5000
+
+for link_index3, link_element3 in Links
+{
+	;MsgBox Looking for %link_index3%, window title %link_element3%
+	if WinExist(link_element3)
+	{
+		WinActivate
+	}
+	else
+	{
+		MsgBox Window %link_element3% not found.
+		continue
+	}
+
+	PrepareToMine()
+}
+
+Sleep 1000
 
 loop
 {
@@ -41,14 +86,14 @@ loop
 		Sleep 3000
 		; go to asteroid belt line items
 		CurrentBeltYCoord := (EstimatedLineSize * CurrentIndex) + 138
-		MouseMove 850, CurrentBeltYCoord
+		MouseMove 950, CurrentBeltYCoord
 		Sleep 300
 		
 		; trigger warp all
 		EstimatedWarpAll := CurrentBeltYCoord + 150
 		Send, {RButton}
 		Sleep 500
-		MouseMove 900, EstimatedWarpAll
+		MouseMove 1050, EstimatedWarpAll
 		Sleep 500
 		Send, {LButton}
 		Sleep 500
@@ -70,20 +115,23 @@ loop
 
 		; trigger core and compression
 		Send, {F1}
-		Sleep 500
+		Sleep 1000
 		Send, {F2}
-		Sleep 500
+		Sleep 1000
 
 		; trigger links
 		Send, {F5}
-		Sleep 500
+		Sleep 1000
 		Send, {F6}
-		Sleep 500
+		Sleep 1000
 		Send, {F7}
-		Sleep 500
+		Sleep 1000
 
+
+		MiningIndex := 0
 		; starting with 32 loops for five pilots. 32 * 77 ~= 2440
 		; estimated sleep time for links and five pilots was 2440000
+		; loop 64 ; attempting half cycles to increase yield, doubling number of cycles - half cycles were inconsistent
 		loop 32
 		{
 			; pyfa shows cored max skilled linked orca puts max yield (B - II crystals) covetor cycle at
@@ -103,10 +151,10 @@ loop
 			; Orca + Hulk + B Crystals + Exhumer 4 = 57.6 second cycle.
 			; Orca + Hulk + A Crystals + Exhumer 5 = 69.6 second cycle. 
 			; Orca + Hulk + B Crystals + Exhumer 5 = 55.7 second cycle.
-			; Orca + Covetor + A Crystals = 57.8
-			; Orca + Covetor + B Crystals = 72.2
-			CycleTime = 58000
-			BufferRequired = 8000
+			; Orca + Covetor + B Crystals = 57.8
+			; Orca + Covetor + A Crystals = 72.2
+			CycleTime = 59000 ;  this should be set to the time required for a cycle of our slowest laser cycle
+			BufferRequired = 3000 ;  this is our safety. 0 is max efficiency, 2000-8000 is 'safe' in that we'll never start misfiring cycles (at efficiency cost)
 			TotalCycleTime := CycleTime + BufferRequired
 			CycleTimeVariance = 1.1
 			FastSleep = 300
@@ -224,8 +272,7 @@ loop
 				Sleep 500
 				Send, {LButton}
 				Sleep 500
-			}
-			
+			}		
 			
 			for index, element in Characters
 			{
@@ -251,7 +298,9 @@ loop
 				Send, {LButton} ; ensure we click active ship so we aren't in a loop
 				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 
-				;================================== MINING ============================================
+
+				; ideally mining cycle should end here-ish to allow for overview to update with new asteroid order
+				;================================== TARGETING START ============================================
 				targetLine1 := 0
 				targetLine2 := 1
 
@@ -260,32 +309,32 @@ loop
 				if (index = 1)
 				{
 					targetLine1 := 0
-					targetLine2 := 9
+					targetLine2 := 20
 				}
 				if (index = 2)
 				{
-					targetLine1 := 1
-					targetLine2 := 8
+					targetLine1 := 2
+					targetLine2 := 18
 				}
 				if (index = 3)
 				{
-					targetLine1 := 2
-					targetLine2 := 7
+					targetLine1 := 4
+					targetLine2 := 16
 				}
 				if (index = 4)
 				{
-					targetLine1 := 3
-					targetLine2 := 6
+					targetLine1 := 6
+					targetLine2 := 14
 				}
 				if (index = 5)
 				{
-					targetLine1 := 4
-					targetLine2 := 5
+					targetLine1 := 8
+					targetLine2 := 14
 				}
 				if (index = 6)
 				{
 					targetLine1 := 10
-					targetLine2 := 11
+					targetLine2 := 22
 				}
 
 				targetLine1 := targetLine1 + targetLineOffset
@@ -298,19 +347,19 @@ loop
 				MouseMove 950, overlayEntryOne ; first entry in overlay
 				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 				Send, {Ctrl Down}
-				SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 				Send, {LButton}
 				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 				Send, {LButton}
 				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 				Send, {Ctrl Up}
 
-				SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 
 				MouseMove 950, overlayEntryTwo ; second entry in overlay
 				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 				Send, {Ctrl Down}
-				SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 				Send, {LButton}
 				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 				Send, {LButton}
@@ -318,50 +367,39 @@ loop
 				Send, {Ctrl Up}
 				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 
-				
-				;================================== COMPRESS WINDOW CLEANUP ============================================
-				;; attempting to close free floating compress window		
-				;SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
-				;MouseMove 842, 520 ; guesstimate of x on free floating compress window
+				;================================== TARGETING END ============================================
 
-				; some additional sleep cycles to allow targeting to do it's thing
-				;SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-				;SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
-				;SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-				
-				;Send, {LButton}
-				;SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
-				;================================== COMPRESS WINDOW CLEANUP END ============================================
-				
+				;================================== MINING LASER START ============================================
 				; fire one laser at each target
+				SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
 				MouseMove 950, overlayEntryOne ; first entry in overlay
 				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 				Send, {LButton}
 				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 				Send, {F1}
 				
+				SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
 				MouseMove 950, overlayEntryTwo ; second entry in overlay  ; 20 is the estimated line size?
-				SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 				Send, {LButton}    
-				SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
+				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 				Send, {F2}
 				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-				;================================== END MINING ============================================
-				
+				;================================== END MINING LASER ============================================
+
+
 				;==================================COMPRESSION============================================
 				MouseMove, 230, 125 ; First icon in mining hold
 				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 				Send, {LButton}
-
-
 				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-				Send, {RButton}
-				SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
-				
-				
-				MouseMove, 260, 365 ; absolute location of 'select all' here?
+
+				; select all
+				Send, {Control Down}
 				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-				Send, {LButton}
+				Send, {A}
+				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+				Send, {Control Up}
 				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 				
 				
@@ -374,26 +412,29 @@ loop
 				MouseMove, 260, 200 ; guesstimate of 'compress'
 				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 				Send, {LButton}
-				SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
 				
 				; additional sleep cycles as compress button takes a bit to come online
 				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-				;SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
 
-				;; COMPRESSION CONFIRMATION APPEARS TO HAVE BEEN REMOVED
-				;MouseMove 800, 605 ; 'compress' button on free floating compress window
-				;SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
-				;Send, {LButton}
-				;SleepAndUpdateTotalCycleTime(LongSleep, TotalCycleTime)
 				;================================== END COMPRESSION============================================
-				
+
+
+				; unlock all targets
+				Send, {Control Down}
 				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+				Send, {J}
+				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+				Send, {Control Up}
+				SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+				
 
 			}
 			;MsgBox Time until next cycle is %TotalCycleTime%
 			TotalCycleTimeMax := TotalCycleTime * CycleTimeVariance
 			Random rand, TotalCycleTime, TotalCycleTimeMax
 			Sleep rand
+
+			MiningIndex := MiningIndex + 1
 		}
 
 		;MsgBox Looking for %link_index%, window title %link_element%
@@ -409,11 +450,11 @@ loop
 
 		; disable links
 		Send, {F5}
-		Sleep 500
+		Sleep 750
 		Send, {F6}
-		Sleep 500
+		Sleep 750
 		Send, {F7}
-		Sleep 500
+		Sleep 750
 
 		; disable core
 		Send, {F1}
@@ -439,7 +480,7 @@ loop
 		;end fuel bay refuel
 
 		; every DumpEveryXBelts belts we will have all the pilots run to the station to dump inventory, then warp back to the belt
-		if (Mod(CurrentIndex, DumpEveryXBelts) = 0)
+		if (Mod((CurrentIndex+1), DumpEveryXBelts) = 0)
 		{
 			for index, element in Characters
 			{
@@ -524,6 +565,61 @@ loop
 
 		; iterate index and go again
 		CurrentIndex := CurrentIndex + 1
+
+		Sleep 1000
+
+		; send json request to our tracking api
+		HttpObj.Open("POST", URL, 0)
+		HttpObj.SetRequestHeader("Content-Type", "application/json")
+
+
+		json_str := "{""Director"": ""Vidi Venii"", ""Pilots"": [""Exec Yaw"", ""Exec Tal"", ""Luna Templari"", ""Exec Sca"", ""Exec Cre""], ""System"": """ System """, ""BeltNumber"": """ CurrentIndex """, ""TotalBelts"": """ FinalIndex """}"
+
+		HttpObj.Send(json_str)
+
+		Sleep 1000
+
+		; if we are at where we want to stop, dock everyone and shut down automation
+		if (CurrentIndex = FinalIndex)
+		{
+			for index2, element2 in Characters
+			{
+				;MsgBox Looking for %index2%, window title %element2%
+				if WinExist(element2)
+				{
+					WinActivate
+				}
+				else
+				{
+					MsgBox Window %element2% not found.
+					continue
+				}
+
+				WarpToStation()
+			}
+			
+			Sleep 5000
+
+			for link_index2, link_element2 in Links
+			{
+				;MsgBox Looking for %link_index2%, window title %link_element2%
+				if WinExist(link_element2)
+				{
+					WinActivate
+				}
+				else
+				{
+					MsgBox Window %link_element2% not found.
+					continue
+				}
+
+				WarpToStation()
+			}
+
+			Sleep 5000
+			
+			ExitApp
+		}
 
 	}
 }
