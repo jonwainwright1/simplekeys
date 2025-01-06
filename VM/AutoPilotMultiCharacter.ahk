@@ -8,13 +8,15 @@ SetKeyDelay, 0, 50
 
 ;Characters := ["EVE - Exec Sca","EVE - Exec Yaw","EVE - Exec Cre","EVE - Exec Tal"]
 
-FileRead, CharacterFile, Characters.txt
+FileRead, CharacterFile, AllCharacters.txt
 Characters := StrSplit(CharacterFile, ",")
 
 F7::
+
+Sleep, 5000
 loop
 {
-	TotalCycleTime = 20000
+	TotalCycleTime = 60000
 	CycleTimeVariance = 1.1
 	FastSleep = 300
 	LongSleep = 700
@@ -52,12 +54,16 @@ loop
 		Send, {LButton}
 		
 		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
+
+		Send, {F3}
+
+		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 		
 		Send, {LButton}
 		
 		SleepAndUpdateTotalCycleTime(ShortWait, TotalCycleTime)
 		
-
+		
 	}
 	;MsgBox Time until next cycle is %TotalCycleTime%
 	TotalCycleTimeMax := TotalCycleTime * CycleTimeVariance

@@ -19,11 +19,17 @@ Links := StrSplit(LinksFile, ",")
 URL := "https://k4nrzqqppg.execute-api.us-east-1.amazonaws.com/default/MiningStream"
 HttpObj := ComObjCreate("WinHttp.WinHttpRequest.5.1")
 
-System := "Adahum"
-; current index is the belt you'd like to start from (+1, so 0 is the top belt on the overview)
+System := ""
+InputBox, System, Enter Name, Please enter your current solar system name:, , 300, 150
+
+
 CurrentIndex := 0
+InputBox, CurrentIndex, Enter Name, Please enter which belt you'd like to start at:, , 300, 150
+; current index is the belt you'd like to start from (+1, so 0 is the top belt on the overview)
+
 ; final index is number of belts in system or number you want to stop after
-FinalIndex := 14
+FinalIndex := 0
+InputBox, FinalIndex, Enter Name, Please enter which belt you'd like to stop at:, , 300, 150
 
 F9::
 
@@ -115,7 +121,7 @@ loop
 
 		; trigger core and compression
 		Send, {F1}
-		Sleep 1000
+		Sleep 1000	 
 		Send, {F2}
 		Sleep 1000
 
@@ -148,7 +154,7 @@ loop
 			; TotalCycleTime = 65000 ; tightening up the cycle time for (ideally) yield increases
 			; TotalCycleTime = 74000 ; loosen cycle to allow for porpoise to drive
 			; Orca + Hulk + A Crystals + Exhumer 4 = 72 second cycle. 
-			; Orca + Hulk + B Crystals + Exhumer 4 = 57.6 second cycle.
+			; Orca + Hulk + B Crystals + Exhumer 4 = 57.6 second cycle.=
 			; Orca + Hulk + A Crystals + Exhumer 5 = 69.6 second cycle. 
 			; Orca + Hulk + B Crystals + Exhumer 5 = 55.7 second cycle.
 			; Orca + Covetor + B Crystals = 57.8
