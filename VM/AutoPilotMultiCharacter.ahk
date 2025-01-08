@@ -62,6 +62,10 @@ loop
 		Send, {LButton}
 		
 		SleepAndUpdateTotalCycleTime(ShortWait, TotalCycleTime)
+
+		Send, {F3}
+
+		SleepAndUpdateTotalCycleTime(FastSleep, TotalCycleTime)
 		
 		
 	}

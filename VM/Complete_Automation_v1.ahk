@@ -622,7 +622,63 @@ loop
 				WarpToStation()
 			}
 
+			Random sleeper, 120000, 240000
+			Sleep sleeper
+			
+
+			for index3, element3 in Characters
+			{
+				;MsgBox Looking for %index3%, window title %element3%
+				if WinExist(element3)
+				{
+					WinActivate
+				}
+				else
+				{
+					MsgBox Window %element3% not found.
+					continue
+				}
+
+						
+				Sleep 5000
+				
+				MouseMove, 1270, 10 
+				
+				Sleep 5000
+
+				Send, {LButton}
+
+				Sleep 5000
+
+
+			}
+			
 			Sleep 5000
+
+			for link_index3, link_element3 in Links
+			{
+				;MsgBox Looking for %link_index3%, window title %link_element3%
+				if WinExist(link_element3)
+				{
+					WinActivate
+				}
+				else
+				{
+					MsgBox Window %link_element3% not found.
+					continue
+				}
+
+				Sleep 5000
+				
+				MouseMove, 1270, 10
+				
+				Sleep 5000
+
+				Send, {LButton}
+
+				Sleep 5000
+
+			}
 			
 			ExitApp
 		}
