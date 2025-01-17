@@ -11,7 +11,7 @@ EstimatedLineSize = 24
 ; Core - F1
 ; Compression - F2
 
-FileRead, CharacterFile, Characters.txt
+FileRead, CharacterFile, AllCharacters.txt
 Characters := StrSplit(CharacterFile, ",")
 
 FileRead, LinksFile, Links.txt

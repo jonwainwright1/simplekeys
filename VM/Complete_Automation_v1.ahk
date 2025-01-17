@@ -24,12 +24,12 @@ InputBox, System, Enter Name, Please enter your current solar system name:, , 30
 
 
 CurrentIndex := 0
-InputBox, CurrentIndex, Enter Name, Please enter which belt you'd like to start at:, , 300, 150
+InputBox, CurrentIndex, Enter Name, Please enter which belt you'd like to start at (0 is the top belt on the overview):, , 300, 150
 ; current index is the belt you'd like to start from (+1, so 0 is the top belt on the overview)
 
 ; final index is number of belts in system or number you want to stop after
 FinalIndex := 0
-InputBox, FinalIndex, Enter Name, Please enter which belt you'd like to stop at:, , 300, 150
+InputBox, FinalIndex, Enter Name, Please enter how many belts you'd like to mine at:, , 300, 150
 
 F9::
 
