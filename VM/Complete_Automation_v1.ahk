@@ -18,6 +18,7 @@ Links := StrSplit(LinksFile, ",")
 
 URL := "https://k4nrzqqppg.execute-api.us-east-1.amazonaws.com/default/MiningStream"
 HttpObj := ComObjCreate("WinHttp.WinHttpRequest.5.1")
+ComErrorsEnabled := ComObjError(0)
 
 System := ""
 InputBox, System, Enter Name, Please enter your current solar system name:, , 300, 150
@@ -94,6 +95,12 @@ loop
 		CurrentBeltYCoord := (EstimatedLineSize * CurrentIndex) + 138
 		MouseMove 950, CurrentBeltYCoord
 		Sleep 300
+
+		; at belt 13 (index 12), the window for warp all is lower bound at the EVE online window, making an adjustment here
+		if (CurrentIndex > 12)
+		{
+			CurrentBeltYCoord := (EstimatedLineSize * 12) + 138
+		}
 		
 		; trigger warp all
 		EstimatedWarpAll := CurrentBeltYCoord + 150
@@ -116,8 +123,8 @@ loop
 		Sleep 500
 		Send, {Control Up}
 
-		; wait 1.5 mins
-		Sleep 90000
+		; wait 2 mins
+		Sleep 120000
 
 		; trigger core and compression
 		Send, {F1}
@@ -159,7 +166,7 @@ loop
 			; Orca + Hulk + B Crystals + Exhumer 5 = 55.7 second cycle.
 			; Orca + Covetor + B Crystals = 57.8
 			; Orca + Covetor + A Crystals = 72.2
-			CycleTime = 59000 ;  this should be set to the time required for a cycle of our slowest laser cycle
+			CycleTime = 56000 ;  this should be set to the time required for a cycle of our slowest laser cycle
 			BufferRequired = 3000 ;  this is our safety. 0 is max efficiency, 2000-8000 is 'safe' in that we'll never start misfiring cycles (at efficiency cost)
 			TotalCycleTime := CycleTime + BufferRequired
 			CycleTimeVariance = 1.1
@@ -168,7 +175,7 @@ loop
 			ShortWait = 2250
 			LongWait = 6000
 			EstimatedLineSize = 25
-			DumpEveryXBelts = 3
+			DumpEveryXBelts = 4
 			
 			SleepAndUpdateTotalCycleTime(SleepTime, ByRef TotalCycleTime)
 			{
