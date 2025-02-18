@@ -52,7 +52,7 @@ F5::
 
 		Sleep 1000
 		
-		MouseMove, 270, 625
+		MouseMove, 320, 625
 		
 		Sleep 1000
 
@@ -78,7 +78,7 @@ F5::
 
         Sleep 1000
 
-        MouseMove, 350, 625
+        MouseMove, 400, 625
 
         Sleep 3000
 
