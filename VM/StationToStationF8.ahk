@@ -44,6 +44,8 @@ F8::
         Sleep 500
         Send, {LButton}
         Sleep 500
+        Send, {F3} ; use mwd if available to speed up alignment
+        Sleep 500
     }
 
 
