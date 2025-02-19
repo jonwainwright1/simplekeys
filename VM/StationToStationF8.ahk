@@ -48,7 +48,6 @@ F8::
         Sleep 500
     }
 
-
     for index, element in Characters
     {
         ;MsgBox Looking for %index%, window title %element%
@@ -67,6 +66,26 @@ F8::
 
     Sleep 5000
 
+    ; select the first warp to target from the autopilot 
+    for index, element in Characters
+    {
+        ;MsgBox Looking for %index%, window title %element%
+        if WinExist(element)
+        {
+            WinActivate
+        }
+        else
+        {
+            MsgBox Window %element% not found.
+            continue
+        }
+
+        RightClickNavigateToNextSystem()
+    }
+
+    Sleep 15000
+
+    ; this is our normal multi-character automated autopilot
     loop
     {
         for index, element in Characters
@@ -81,10 +100,16 @@ F8::
                 MsgBox Window %element% not found.
                 continue
             }
-
-            RightClickNavigateToNextSystem()
-            Sleep 15000
+            Sleep 500
+            MouseMove, 625, 720 ; jump dock on selected window
+            Sleep 500
+            Send, {LButton}
+            Sleep 500
+            Send, {F3}
+            Sleep 500
         }
+
+        Sleep 15000
     }
 }
 return
