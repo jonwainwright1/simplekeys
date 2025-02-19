@@ -20,6 +20,7 @@ URL := "https://k4nrzqqppg.execute-api.us-east-1.amazonaws.com/default/MiningStr
 HttpObj := ComObjCreate("WinHttp.WinHttpRequest.5.1")
 ComErrorsEnabled := ComObjError(0)
 
+
 System := ""
 InputBox, System, Enter Name, Please enter your current solar system name:, , 300, 150
 
@@ -166,8 +167,10 @@ loop
 			; Orca + Hulk + B Crystals + Exhumer 5 = 55.7 second cycle.
 			; Orca + Covetor + B Crystals = 57.8
 			; Orca + Covetor + A Crystals = 72.2
-			CycleTime = 56000 ;  this should be set to the time required for a cycle of our slowest laser cycle
-			BufferRequired = 3000 ;  this is our safety. 0 is max efficiency, 2000-8000 is 'safe' in that we'll never start misfiring cycles (at efficiency cost)
+
+			CycleTime = 59000 ;  this should be set to the time required for a cycle of our slowest laser cycle
+			BufferRequired = 5000 ;  this is our safety. 0 is max efficiency, 2000-8000 is 'safe' in that we'll never start misfiring cycles (at efficiency cost)
+
 			TotalCycleTime := CycleTime + BufferRequired
 			CycleTimeVariance = 1.1
 			FastSleep = 300
@@ -175,7 +178,11 @@ loop
 			ShortWait = 2250
 			LongWait = 6000
 			EstimatedLineSize = 25
+<<<<<<< Updated upstream
 			DumpEveryXBelts = 4
+=======
+			DumpEveryXBelts = 6
+>>>>>>> Stashed changes
 			
 			SleepAndUpdateTotalCycleTime(SleepTime, ByRef TotalCycleTime)
 			{
@@ -586,7 +593,7 @@ loop
 		HttpObj.SetRequestHeader("Content-Type", "application/json")
 
 
-		json_str := "{""Director"": ""Vidi Venii"", ""Pilots"": [""Exec Yaw"", ""Exec Tal"", ""Luna Templari"", ""Exec Sca"", ""Exec Cre""], ""System"": """ System """, ""BeltNumber"": """ CurrentIndex """, ""TotalBelts"": """ FinalIndex """}"
+		json_str := "{""Director"": ""Vidi Venus"", ""Pilots"": [""Exec Poi"", ""Exec Ursa"", ""Exec Aera"", ""Exec Mara"", ""Exec Nala""], ""System"": """ System """, ""BeltNumber"": """ CurrentIndex """, ""TotalBelts"": """ FinalIndex """}"
 
 		HttpObj.Send(json_str)
 

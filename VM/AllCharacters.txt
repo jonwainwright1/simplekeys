@@ -1,1 +1,1 @@
-EVE - Exec Sca,EVE - Exec Cre,EVE - Exec Tal,EVE - Exec Yaw,EVE - Luna Templari,EVE - Vidi Venii
+EVE - Exec Poi,EVE - Exec Ursa,EVE - Exec Aera,EVE - Exec Mara,EVE - Exec Nala,EVE - Vidi Venus
