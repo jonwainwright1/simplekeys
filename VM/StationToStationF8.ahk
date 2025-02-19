@@ -48,6 +48,60 @@ F8::
         Sleep 500
     }
 
+    ; testing to see how viable this is.
+    ; open corp window, go to bulletin, right click in bulletin to grab destination
+    ; then close corp window
+    GetDestinationFromCorpBulletin()
+    {
+        Sleep 500
+        Send, {Ctrl Down}
+        Sleep 500
+        Send, {N}
+        Sleep 500
+        Send, {Ctrl Up}
+        Sleep 5000 ; corp window can take a minute to load
+        ; select 'bulletins'
+        MouseMove 300, 230
+        Sleep 500
+        Send, {LButton}
+        Sleep 1000
+        ; this is the link line in bulletin #1
+        ; MouseMove 518, 155
+        ; this is the link line in bulletin #2
+        MouseMove 518, 230
+        Sleep 500
+        Send, {RButton}
+        Sleep 500
+        ; set destination bulletin #1
+        ; MouseMove 568, 205
+        ; set destination bulletin #2
+        MouseMove 568, 280
+        Sleep 500
+        Send, {LButton}
+        Sleep 500
+
+    }
+
+
+    for index, element in Characters
+    {
+        ;MsgBox Looking for %index%, window title %element%
+        if WinExist(element)
+        {
+            WinActivate
+        }
+        else
+        {
+            MsgBox Window %element% not found.
+            continue
+        }
+
+        GetDestinationFromCorpBulletin()
+    }
+
+    Sleep 1000
+
+
     for index, element in Characters
     {
         ;MsgBox Looking for %index%, window title %element%
