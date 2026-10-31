@@ -8,6 +8,4 @@ P::
 
 	Sleep, 3000 
 	Send, {LButton}
-	
-
 return
