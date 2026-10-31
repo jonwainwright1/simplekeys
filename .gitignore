@@ -1,1 +1,6 @@
 Characters*.txt
+AllCharacters*.txt
+**/Characters*.txt
+**/AllCharacters*.txt
+**/Links*.txt
+Links*.txt
